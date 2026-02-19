@@ -27,7 +27,7 @@ class DiffusionPDE:
 
         return heat_source
 
-    def assemble(self, x, g0=1.0):
+    def assemble_case1(self, x, g0=1.0):
         # Compute the heat source for each CV
         S = self.source_func(x, g0)
 
@@ -68,7 +68,7 @@ class DiffusionPDE:
     def solve(self, K, b):
         return np.linalg.solve(K, b)
 
-    def plot_solution(self, x, u, g0=1.0):
+    def plot_solution_case1(self, x, u, g0=1.0):
         fig, ax = plt.subplots()
         x_axis = []  # x pos for the center of each CV
         y_axis = []  # FVM temperature at the CV
@@ -94,7 +94,7 @@ class DiffusionPDE:
 
 
 # Define model params
-ncv = 20  # Number of CVs
+ncv = 30  # Number of CVs
 L = 1.0  # Length of model
 kappa = 1.0  # Conductivity
 x = np.linspace(0, L, ncv + 1)  # Nodes that define the mesh
@@ -104,6 +104,6 @@ TL = 0.0  # Temperature at the right end
 # Solve using ther FVM
 model = DiffusionPDE(ncv, L, kappa, T0, TL)
 g0 = 10.0  # Define the source term amplitude
-K, b = model.assemble(x, g0)  # Assmeble system of equations
+K, b = model.assemble_case1(x, g0)  # Assmeble system of equations
 u = model.solve(K, b)  # Solution for each interior element
-model.plot_solution(x, u, g0)  # Plot numerical vs analytical
+model.plot_solution_case1(x, u, g0)  # Plot numerical vs analytical
